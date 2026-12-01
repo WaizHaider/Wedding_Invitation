@@ -26,10 +26,10 @@
    ============================================================ */
 :root{
   --bg1:#FFFDF9; --bg2:#F6E9E4;
-  --ink:#3B1F24; --muted:rgba(59,31,36,.68);
+  --ink:#3B1F24; --muted:rgba(59,31,36,.9);
   --accent:#A5142B; --accent-2:#C9A84C;
   --line:rgba(184,146,58,.5);
-  --card:rgba(255,255,255,.86); --card-ink:#3B1F24; --card-muted:rgba(59,31,36,.66); --card-line:rgba(184,146,58,.6);
+  --card:rgba(255,255,255,.86); --card-ink:#3B1F24; --card-muted:rgba(59,31,36,.9); --card-line:rgba(184,146,58,.6);
   --btn-ink:#FFFDF9;
   --vig:rgba(140,70,70,.1);
   --glow:0 0 14px rgba(255,253,249,.95),0 0 4px rgba(255,253,249,.95);
@@ -42,8 +42,8 @@
   color-scheme:light;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg1);color:var(--ink);font-family:var(--sans);font-weight:300;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;font-size:18px}
+body{margin:0;background:var(--bg1);color:var(--ink);font-family:var(--sans);font-weight:400;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img,svg{max-width:100%}
 [hidden]{display:none!important}
 ::selection{background:var(--accent);color:var(--btn-ink)}
@@ -67,10 +67,10 @@ main{position:relative;z-index:1}
 .iconbtn:focus-visible,.btn:focus-visible,.sched a:focus-visible{outline:2px solid var(--accent-2);outline-offset:3px}
 
 /* ---------- shared type ---------- */
-.eyebrow{font-family:var(--sans);font-weight:400;font-size:.7rem;letter-spacing:.34em;text-transform:uppercase;color:var(--accent);margin:0}
-.title{font-family:var(--serif);font-weight:300;font-size:clamp(2.9rem,10vw,4.8rem);line-height:1;margin:0;color:var(--ink);text-wrap:balance}
-.lede{font-family:var(--serif);font-size:clamp(1.15rem,3.6vw,1.4rem);font-style:italic;color:var(--muted);margin:0;max-width:34ch;text-wrap:balance;line-height:1.5}
-.cite{font-family:var(--sans);font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin:0}
+.eyebrow{font-family:var(--sans);font-weight:500;font-size:.9rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:0}
+.title{font-family:var(--serif);font-weight:400;font-size:clamp(2.9rem,10vw,4.8rem);line-height:1;margin:0;color:var(--ink);text-wrap:balance}
+.lede{font-family:var(--serif);font-weight:500;font-size:clamp(1.25rem,3.9vw,1.5rem);font-style:italic;color:var(--muted);margin:0;max-width:34ch;text-wrap:balance;line-height:1.5}
+.cite{font-family:var(--sans);font-weight:500;font-size:.9rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
 .orn{display:flex;align-items:center;gap:.8rem;color:var(--accent-2);font-size:.8rem;line-height:1}
 .orn::before,.orn::after{content:"";width:56px;height:1px;background:linear-gradient(90deg,transparent,var(--accent-2))}
 .orn::after{background:linear-gradient(90deg,var(--accent-2),transparent)}
@@ -80,20 +80,32 @@ main{position:relative;z-index:1}
 .chapter{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:clamp(5rem,12vh,8rem) 1.25rem;text-shadow:var(--glow)}
 .card,.cd,.sched a,.btn{text-shadow:none}
 .wrap{width:100%;max-width:42rem;text-align:center;display:grid;gap:1.25rem;justify-items:center}
+/* thin gold double frame around the screen, like a printed card */
+.frame{position:fixed;inset:10px;border:1px solid var(--line);pointer-events:none;z-index:4;opacity:.8}
+.frame::after{content:"";position:absolute;inset:5px;border:1px solid var(--line);opacity:.5}
+/* mihrab arch drawn behind each event title */
+.event .wrap{position:relative;padding-top:2.6rem}
+.arch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(84vw,340px);color:var(--lattice);opacity:.85;pointer-events:none}
+.arch path{fill:none;stroke:currentColor;stroke-width:.8;vector-effect:non-scaling-stroke}
+/* small gold seal on the top edge of each event card */
+.card .badge{position:absolute;top:-16px;left:50%;transform:translateX(-50%);width:32px;height:32px;border-radius:50%;background:var(--bg1);border:1px solid var(--card-line);display:grid;place-items:center;color:var(--lattice)}
+.card .badge svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.2}
+@keyframes pagein{from{opacity:0}to{opacity:1}}
+body{animation:pagein .9s ease-out both}
 
 /* ---------- cover + envelope ---------- */
 .cover{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:5.5rem 1.25rem 4rem;text-align:center}
 .cover-stage{display:grid;gap:1.6rem;justify-items:center;width:100%}
 .bismillah{font-family:var(--arabic);font-size:clamp(1.5rem,5.5vw,2.3rem);color:var(--accent);margin:0;line-height:1.8}
-.env{position:relative;width:min(80vw,360px);aspect-ratio:1.45/1;perspective:1400px;transform-style:preserve-3d;margin:.5rem 0 1rem}
+.env{position:relative;width:min(80vw,360px);aspect-ratio:1.36/1;perspective:1400px;transform-style:preserve-3d;margin:.5rem 0 1rem}
 .env>*{position:absolute;left:0;top:0;width:100%;height:100%}
 .env .env-back{background:linear-gradient(180deg,#EFE2DA,#E4D4CB);border:1px solid var(--line);border-radius:6px;box-shadow:0 30px 60px -20px rgba(90,40,40,.35)}
-.env .env-card{top:5%;left:5%;width:90%;height:92%;background:linear-gradient(180deg,#FFFDF8,#F8EFE4);border-radius:4px;color:#3B1F24;display:grid;align-content:center;gap:.3rem;padding:1rem;text-align:center;box-shadow:0 10px 30px -12px rgba(90,40,40,.35);z-index:2}
+.env .env-card{top:5%;left:5%;width:90%;height:92%;background:linear-gradient(180deg,#FFFDF8,#F8EFE4);border-radius:4px;color:#3B1F24;display:grid;align-content:center;gap:.22rem;padding:.9rem;text-align:center;box-shadow:0 10px 30px -12px rgba(90,40,40,.35);z-index:2}
 .env .env-card::before{content:"";position:absolute;inset:7px;border:1px solid rgba(184,146,58,.5);pointer-events:none}
-.env-card .tiny{font-family:var(--sans);font-size:.58rem;letter-spacing:.3em;text-transform:uppercase;color:#8A6B3A;margin:0}
+.env-card .tiny{font-family:var(--sans);font-weight:500;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:#6B5228;margin:0;line-height:1.4}
 .env-card .nm{font-family:var(--script);font-weight:400;font-size:clamp(1.45rem,5.6vw,2rem);color:#A5142B;line-height:1.05;margin:.1rem 0;display:grid}
 .env-card .nm i{font-family:var(--serif);font-style:italic;font-size:.55em;color:#C9A84C;line-height:1}
-.env-card .dt{font-family:var(--serif);font-size:.95rem;letter-spacing:.1em;color:#5A3A3F;margin:0}
+.env-card .dt{font-family:var(--serif);font-weight:500;font-size:1rem;letter-spacing:.08em;color:#3B1F24;margin:0}
 .env .env-front{z-index:3;background:linear-gradient(180deg,#FBF4EE 0%,#EDDFD6 100%);clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%);border-radius:0 0 6px 6px}
 .env .env-front::after{content:"";position:absolute;inset:0;clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%);background:linear-gradient(135deg,rgba(201,168,76,.22),transparent 42%,transparent 58%,rgba(201,168,76,.14))}
 .env .env-flap{z-index:4;transform-origin:50% 0;transform-style:preserve-3d}
@@ -106,15 +118,15 @@ main{position:relative;z-index:1}
 .env .env-seal i{font-style:italic;font-weight:400;font-size:.8em}
 .cover-names{font-family:var(--script);font-weight:400;font-size:clamp(2.3rem,9vw,3.8rem);margin:0;color:var(--accent);line-height:1.05;display:grid}
 .cover-names i{font-family:var(--serif);font-style:italic;font-size:.45em;color:var(--accent-2);line-height:1.1}
-.cover-date{font-family:var(--sans);font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);margin:-.8rem 0 0}
-.cue{font-family:var(--sans);font-size:.66rem;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);display:grid;justify-items:center;gap:.6rem;margin:.4rem 0 0}
+.cover-date{font-family:var(--sans);font-weight:500;font-size:.9rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:-.8rem 0 0;line-height:1.7}
+.cue{font-family:var(--sans);font-weight:500;font-size:.84rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);display:grid;justify-items:center;gap:.6rem;margin:.4rem 0 0}
 .cue i{width:1px;height:38px;background:linear-gradient(var(--accent),transparent);animation:cue 1.8s ease-in-out infinite}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
 /* ---------- verse ---------- */
-.verse-ar{font-family:var(--arabic);font-size:clamp(1.55rem,5.4vw,2.4rem);line-height:2;color:var(--accent);margin:0;max-width:36ch}
-.verse-en{font-family:var(--serif);font-size:clamp(1.1rem,3.6vw,1.35rem);font-style:italic;color:var(--ink);margin:0;max-width:52ch;line-height:1.65}
-.verse-ur{font-family:var(--urdu);font-size:clamp(1rem,3.4vw,1.25rem);color:var(--ink);margin:0;max-width:44ch;line-height:2.3;direction:rtl}
+.verse-ar{font-family:var(--arabic);font-size:clamp(1.7rem,6vw,2.6rem);line-height:2;color:var(--accent);margin:0;max-width:36ch}
+.verse-en{font-family:var(--serif);font-weight:500;font-size:clamp(1.25rem,4vw,1.5rem);font-style:italic;color:var(--ink);margin:0;max-width:52ch;line-height:1.65}
+.verse-ur{font-family:var(--urdu);font-size:clamp(1.25rem,4.2vw,1.5rem);color:var(--ink);margin:0;max-width:44ch;line-height:2.3;direction:rtl}
 
 /* ---------- invitation ---------- */
 .monogram{width:92px;height:92px;color:var(--accent-2)}
@@ -123,57 +135,63 @@ main{position:relative;z-index:1}
 .monogram text{fill:currentColor;font-family:var(--serif);font-weight:500;font-size:26px;letter-spacing:.06em}
 .names{font-family:var(--script);font-weight:400;font-size:clamp(2.6rem,10.5vw,5.2rem);line-height:1.05;margin:0;color:var(--accent);display:grid;gap:.08em}
 .names .amp{font-family:var(--serif);font-style:italic;font-size:.42em;color:var(--accent-2);line-height:1.1;margin:.5em 0 .3em}
-.names .parent{font-family:var(--serif);font-style:italic;font-weight:400;font-size:max(1rem,.33em);letter-spacing:.02em;line-height:1.35;color:var(--muted);text-wrap:balance}
-.invite-copy{font-family:var(--serif);font-size:clamp(1.1rem,3.4vw,1.3rem);color:var(--ink);margin:0;max-width:40ch;line-height:1.6;text-wrap:balance}
-.sched{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;margin:0;padding:0;list-style:none}
-.sched a{display:grid;gap:.15rem;padding:.75rem 1rem;border:1px solid var(--line);border-radius:2px;text-decoration:none;color:var(--ink);min-width:6.6rem;font-family:var(--sans);transition:background .25s}
+.names .parent{font-family:var(--serif);font-style:italic;font-weight:500;font-size:max(1.2rem,.36em);letter-spacing:.02em;line-height:1.35;color:var(--muted);text-wrap:balance}
+.invite-copy{font-family:var(--serif);font-weight:500;font-size:clamp(1.2rem,3.8vw,1.4rem);color:var(--ink);margin:0;max-width:40ch;line-height:1.6;text-wrap:balance}
+.sched{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;width:100%;max-width:26rem;margin:0;padding:0;list-style:none}
+.sched a{display:grid;gap:.15rem;padding:.75rem .4rem;border:1px solid var(--line);border-radius:2px;text-decoration:none;color:var(--ink);font-family:var(--sans);transition:background .25s}
 .sched a:hover{background:var(--card)}
-.sched b{font-family:var(--serif);font-weight:500;font-size:1.35rem;line-height:1}
-.sched small{font-size:.6rem;letter-spacing:.26em;text-transform:uppercase;color:var(--accent)}
+.sched b{font-family:var(--serif);font-weight:600;font-size:1.4rem;line-height:1}
+.sched small{font-weight:500;font-size:.8rem;letter-spacing:.1em;white-space:nowrap;text-transform:uppercase;color:var(--accent)}
 
 /* ---------- event card ---------- */
 .card{width:100%;max-width:26rem;background:var(--card);border:1px solid var(--card-line);color:var(--card-ink);padding:1.8rem 1.3rem 1.5rem;display:grid;gap:1rem;justify-items:center;position:relative;box-shadow:0 30px 60px -30px rgba(90,40,40,.25)}
 .card::before{content:"";position:absolute;inset:6px;border:1px solid var(--card-line);opacity:.55;pointer-events:none}
 .card .date{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.9rem;width:100%}
-.card .dow,.card .mon{font-family:var(--sans);font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;color:var(--card-muted);line-height:1.4}
+.card .dow,.card .mon{font-family:var(--sans);font-weight:500;font-size:.86rem;letter-spacing:.1em;text-transform:uppercase;color:var(--card-muted);line-height:1.4}
 .card .dow{text-align:right}.card .mon{text-align:left}
 .card .day{font-family:var(--serif);font-weight:300;font-size:4.4rem;line-height:.9;color:var(--accent)}
-.card .time{font-family:var(--serif);font-size:1.25rem;letter-spacing:.08em;margin:0}
-.card .venue{font-family:var(--serif);font-weight:500;font-size:1.35rem;line-height:1.2;margin:0;text-wrap:balance}
-.card .addr{font-family:var(--sans);font-size:.84rem;color:var(--card-muted);margin:0;line-height:1.5}
+.card .time{font-family:var(--serif);font-weight:500;font-size:1.35rem;letter-spacing:.06em;margin:0}
+.card .venue{font-family:var(--serif);font-weight:600;font-size:1.45rem;line-height:1.2;margin:0;text-wrap:balance}
+.card .addr{font-family:var(--sans);font-size:1.05rem;color:var(--card-muted);margin:0;line-height:1.5}
 .actions{display:flex;flex-wrap:wrap;gap:.55rem;justify-content:center;width:100%}
-.btn{font-family:var(--sans);font-weight:400;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--card-ink);border:1px solid var(--card-line);padding:.78rem 1rem;border-radius:2px;background:transparent;cursor:pointer;transition:background .25s,color .25s,transform .25s;display:inline-flex;align-items:center;gap:.5rem;line-height:1}
+.btn{font-family:var(--sans);font-weight:500;font-size:.86rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--card-ink);border:1px solid var(--card-line);padding:.78rem 1rem;border-radius:2px;background:transparent;cursor:pointer;transition:background .25s,color .25s,transform .25s;display:inline-flex;align-items:center;gap:.5rem;line-height:1}
 .btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .btn:hover{transform:translateY(-1px);background:rgba(0,0,0,.04)}
 .btn.solid{background:var(--accent);color:var(--btn-ink);border-color:var(--accent)}
 .btn.solid:hover{background:var(--accent-2)}
-.cal-row{display:flex;gap:.4rem 1.2rem;flex-wrap:wrap;justify-content:center;font-family:var(--sans);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;margin:0}
+.cal-row{display:flex;gap:.4rem 1.2rem;flex-wrap:wrap;justify-content:center;font-family:var(--sans);font-weight:500;font-size:.86rem;letter-spacing:.08em;text-transform:uppercase;margin:0}
 .cal-row a{color:var(--card-muted);text-decoration:none;border-bottom:1px solid var(--card-line);padding-bottom:.15rem}
 .cal-row a:hover{color:var(--card-ink)}
 
 /* ---------- countdown ---------- */
 .cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;width:100%;max-width:26rem;margin:0;padding:0;list-style:none}
 .cd li{border:1px solid var(--line);padding:1rem .3rem .8rem;display:grid;gap:.25rem;background:var(--card)}
-.cd b{font-family:var(--serif);font-weight:300;font-size:clamp(1.8rem,8vw,2.6rem);line-height:1;font-variant-numeric:tabular-nums}
-.cd small{font-family:var(--sans);font-size:.56rem;letter-spacing:.26em;text-transform:uppercase;color:var(--accent)}
+.cd b{font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,8vw,2.6rem);line-height:1;font-variant-numeric:tabular-nums}
+.cd small{font-family:var(--sans);font-weight:500;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
 
 /* ---------- closing ---------- */
 .sign{font-family:var(--script);font-weight:400;font-size:clamp(2.1rem,8vw,3.2rem);line-height:1.05;margin:0;color:var(--accent);display:grid}
 .sign i{font-family:var(--serif);font-style:italic;font-size:.45em;color:var(--accent-2);line-height:1.1}
-.foot{font-family:var(--sans);font-size:.64rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin:2rem 0 0}
+.foot{font-family:var(--sans);font-weight:500;font-size:.84rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:2rem 0 0}
 
 @media (max-height:700px){
   .cover{padding-top:4.5rem}
   .cover-stage{gap:1rem}
   .env{width:min(70vw,300px)}
 }
-@media (max-width:420px){
-  .card{padding:1.5rem 1rem 1.3rem}
-  .btn{padding:.72rem .8rem;font-size:.66rem}
+@media (max-width:520px){
+  .card{padding:1.6rem 1.1rem 1.4rem}
+  .actions{display:grid;grid-template-columns:1fr;gap:.6rem}
+  .btn{justify-content:center;padding:.95rem 1rem}
+  .sched{grid-template-columns:1fr;gap:.55rem}
+  .sched a{display:flex;justify-content:space-between;align-items:baseline;padding:.85rem 1.1rem}
+  .cd{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cd li{padding:1.2rem .4rem 1rem}
   .orn::before,.orn::after{width:40px}
 }
 @media (prefers-reduced-motion:reduce){
   .cue i{animation:none}
+  body{animation:none}
   html{scroll-behavior:auto}
 }
 </style>
@@ -187,6 +205,7 @@ main{position:relative;z-index:1}
 </div>
 
 <div class="progress" aria-hidden="true"></div>
+<div class="frame" aria-hidden="true"></div>
 <header class="topbar">
   <a class="mono" href="#cover" aria-label="Back to top">W<i>&amp;</i>A</a>
   <button class="iconbtn" id="shareTop" type="button" aria-label="Share this invitation">
@@ -215,7 +234,7 @@ main{position:relative;z-index:1}
       </div>
 
       <h1 class="cover-names"><span>Waiz Haider</span><i>&amp;</i><span>Ayesha Habib</span></h1>
-      <p class="cover-date">15 · 16 · 17 January 2027 · Islamabad</p>
+      <p class="cover-date">15 · 16 · 17 January 2027<br>Islamabad</p>
       <p class="cue">Scroll to open<i></i></p>
     </div>
   </section>
@@ -260,10 +279,12 @@ main{position:relative;z-index:1}
   <!-- ================= CHAPTER ONE · MEHNDI ================= -->
   <section class="chapter event" id="mehndi" data-theme="mehndi" aria-labelledby="mehndi-title">
     <div class="wrap">
+      <svg class="arch" viewBox="0 0 100 72" aria-hidden="true"><path d="M3 72V40C3 16 24 4 50 1C76 4 97 16 97 40V72"/><path d="M8 72V42C8 21 27 10 50 7C73 10 92 21 92 42V72" opacity=".5"/></svg>
       <p class="eyebrow reveal">Chapter one</p>
       <h2 class="title reveal" id="mehndi-title">Mehndi</h2>
       <p class="lede reveal">An evening of henna, colour and song</p>
       <article class="card reveal">
+        <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14"/><rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)"/></svg></span>
         <div class="date"><span class="dow">Friday</span><span class="day">15</span><span class="mon">January<br>2027</span></div>
         <p class="time">7:00 pm – 10:00 pm</p>
         <h3 class="venue">White Palace Shadi Hall &amp; Marquee</h3>
@@ -280,10 +301,12 @@ main{position:relative;z-index:1}
   <!-- ================= CHAPTER TWO · BARAT ================= -->
   <section class="chapter event" id="barat" data-theme="barat" aria-labelledby="barat-title">
     <div class="wrap">
+      <svg class="arch" viewBox="0 0 100 72" aria-hidden="true"><path d="M3 72V40C3 16 24 4 50 1C76 4 97 16 97 40V72"/><path d="M8 72V42C8 21 27 10 50 7C73 10 92 21 92 42V72" opacity=".5"/></svg>
       <p class="eyebrow reveal">Chapter two</p>
       <h2 class="title reveal" id="barat-title">Barat</h2>
       <p class="lede reveal">The procession, the vows and the wedding night</p>
       <article class="card reveal">
+        <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14"/><rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)"/></svg></span>
         <div class="date"><span class="dow">Saturday</span><span class="day">16</span><span class="mon">January<br>2027</span></div>
         <p class="time">7:00 pm – 10:00 pm</p>
         <h3 class="venue">Dehleez Marquee</h3>
@@ -300,10 +323,12 @@ main{position:relative;z-index:1}
   <!-- ================= CHAPTER THREE · WALIMA ================= -->
   <section class="chapter event" id="walima" data-theme="walima" aria-labelledby="walima-title">
     <div class="wrap">
+      <svg class="arch" viewBox="0 0 100 72" aria-hidden="true"><path d="M3 72V40C3 16 24 4 50 1C76 4 97 16 97 40V72"/><path d="M8 72V42C8 21 27 10 50 7C73 10 92 21 92 42V72" opacity=".5"/></svg>
       <p class="eyebrow reveal">Chapter three</p>
       <h2 class="title reveal" id="walima-title">Walima</h2>
       <p class="lede reveal">An afternoon of gratitude and celebration</p>
       <article class="card reveal">
+        <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14"/><rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)"/></svg></span>
         <div class="date"><span class="dow">Sunday</span><span class="day">17</span><span class="mon">January<br>2027</span></div>
         <p class="time">1:00 pm – 4:00 pm</p>
         <h3 class="venue">Dehleez Marquee</h3>
@@ -328,7 +353,7 @@ main{position:relative;z-index:1}
         <li><b data-cd="m">—</b><small>minutes</small></li>
         <li><b data-cd="s">—</b><small>seconds</small></li>
       </ul>
-      <p class="cite reveal">Mehndi · Friday 15 January 2027 · 7 pm</p>
+      <p class="cite reveal">Mehndi · Friday 15 January 2027<br>7:00 pm</p>
       <p class="cal-row reveal"><a href="calendar/all-events.ics">Add all three days to your calendar</a></p>
     </div>
   </section>
@@ -343,7 +368,7 @@ main{position:relative;z-index:1}
         <a class="btn solid" id="rsvpBtn" href="#rsvp" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.6 19L4 20Z"/></svg>RSVP on WhatsApp</a>
         <button class="btn" id="shareBtn" type="button"><svg viewBox="0 0 24 24"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 13v6h14v-6"/></svg>Share this invitation</button>
       </div>
-      <p class="cite reveal" id="rsvpNote">RSVP contact will be added shortly</p>
+      <p class="cite reveal" id="rsvpNote">Kindly confirm your presence with either family</p>
     </div>
   </section>
 
@@ -398,20 +423,20 @@ main{position:relative;z-index:1}
   /* ---------- themes ---------- */
   var THEMES = {
     /* ivory + deep rose red + gold: the main invitation */
-    ivory:   { bg1:'#FFFDF9', bg2:'#F6E9E4', ink:'#3B1F24', muted:'rgba(59,31,36,0.68)', accent:'#A5142B', 'accent-2':'#C9A84C', lattice:'#C9A84C',
-               line:'rgba(184,146,58,0.50)', card:'rgba(255,255,255,0.86)', 'card-ink':'#3B1F24', 'card-muted':'rgba(59,31,36,0.66)',
+    ivory:   { bg1:'#FFFDF9', bg2:'#F6E9E4', ink:'#3B1F24', muted:'rgba(59,31,36,0.90)', accent:'#A5142B', 'accent-2':'#C9A84C', lattice:'#C9A84C',
+               line:'rgba(184,146,58,0.50)', card:'rgba(255,255,255,0.86)', 'card-ink':'#3B1F24', 'card-muted':'rgba(59,31,36,0.90)',
                'card-line':'rgba(184,146,58,0.60)', 'btn-ink':'#FFFDF9', vig:'rgba(140,70,70,0.10)', 'pattern-opacity':'0.20' },
     /* warm cream + marigold */
-    mehndi:  { bg1:'#FFF9EA', bg2:'#FBE3B2', ink:'#4A2E12', muted:'rgba(74,46,18,0.70)', accent:'#D97A12', 'accent-2':'#F5B82E', lattice:'#D9A441',
-               line:'rgba(217,122,18,0.45)', card:'rgba(255,252,243,0.88)', 'card-ink':'#4A2E12', 'card-muted':'rgba(74,46,18,0.66)',
+    mehndi:  { bg1:'#FFF9EA', bg2:'#FBE3B2', ink:'#4A2E12', muted:'rgba(74,46,18,0.92)', accent:'#B5600A', 'accent-2':'#F5B82E', lattice:'#D9A441',
+               line:'rgba(217,122,18,0.45)', card:'rgba(255,252,243,0.88)', 'card-ink':'#4A2E12', 'card-muted':'rgba(74,46,18,0.92)',
                'card-line':'rgba(217,122,18,0.50)', 'btn-ink':'#FFFDF5', vig:'rgba(190,130,40,0.12)', 'pattern-opacity':'0.20' },
     /* deep maroon + gold: the wedding night */
-    barat:   { bg1:'#3B0A16', bg2:'#701428', ink:'#FAEFE6', muted:'rgba(250,239,230,0.74)', accent:'#E0B74A', 'accent-2':'#F4D98C', lattice:'#E0B74A',
-               line:'rgba(224,183,74,0.50)', card:'rgba(250,239,230,0.07)', 'card-ink':'#FAEFE6', 'card-muted':'rgba(250,239,230,0.72)',
+    barat:   { bg1:'#3B0A16', bg2:'#701428', ink:'#FAEFE6', muted:'rgba(250,239,230,0.92)', accent:'#E0B74A', 'accent-2':'#F4D98C', lattice:'#E0B74A',
+               line:'rgba(224,183,74,0.50)', card:'rgba(250,239,230,0.07)', 'card-ink':'#FAEFE6', 'card-muted':'rgba(250,239,230,0.92)',
                'card-line':'rgba(224,183,74,0.55)', 'btn-ink':'#3B0A16', vig:'rgba(0,0,0,0.42)', 'pattern-opacity':'0.14' },
     /* soft blush + gold: the daytime walima */
-    walima:  { bg1:'#FBF3F0', bg2:'#F0D9D3', ink:'#3B1F24', muted:'rgba(59,31,36,0.68)', accent:'#B8923A', 'accent-2':'#A5142B', lattice:'#C9A84C',
-               line:'rgba(184,146,58,0.50)', card:'rgba(255,253,250,0.90)', 'card-ink':'#3B1F24', 'card-muted':'rgba(59,31,36,0.66)',
+    walima:  { bg1:'#FBF3F0', bg2:'#F0D9D3', ink:'#3B1F24', muted:'rgba(59,31,36,0.90)', accent:'#8A6A1E', 'accent-2':'#A5142B', lattice:'#C9A84C',
+               line:'rgba(184,146,58,0.50)', card:'rgba(255,253,250,0.90)', 'card-ink':'#3B1F24', 'card-muted':'rgba(59,31,36,0.90)',
                'card-line':'rgba(184,146,58,0.58)', 'btn-ink':'#FFFDF7', vig:'rgba(150,80,80,0.12)', 'pattern-opacity':'0.22' }
   };
   THEMES.cover = THEMES.ivory; THEMES.closing = THEMES.ivory; THEMES.finale = THEMES.ivory;
@@ -516,6 +541,17 @@ main{position:relative;z-index:1}
       }, { rootMargin: '-45% 0px -45% 0px' });
       document.querySelectorAll('[data-theme]').forEach(function (s) { io.observe(s); });
     }
+  }
+
+  /* ---------- gentle tilt on the event cards for mouse users ---------- */
+  if (window.matchMedia('(hover:hover) and (pointer:fine)').matches && !reduced) {
+    document.querySelectorAll('.card').forEach(function (card) {
+      card.addEventListener('pointermove', function (e) {
+        var r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transition = 'transform .15s ease'; card.style.transform = 'perspective(900px) rotateX(' + (-y * 5).toFixed(2) + 'deg) rotateY(' + (x * 6).toFixed(2) + 'deg)';
+      });
+      card.addEventListener('pointerleave', function () { card.style.transition = 'transform .4s ease'; card.style.transform = ''; });
+    });
   }
 
   /* ---------- countdown ---------- */
